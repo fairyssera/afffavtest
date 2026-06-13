@@ -1,0 +1,409 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Affirmations</title>
+<link rel="icon" type="image/png" href="https://leeward-dawn-8f1.notion.site/image/attachment%3Ad3d58fdb-a4d6-4937-838f-0dc12eadad3a%3Atumblr_94af079a1b0f509d6ae489f395f5e188_2ae014be_75.png?id=37e1be85-8d75-8058-9f8c-ff853fd94c76&table=block&spaceId=cd453f74-89e0-4eac-abf1-7c2466ad3186&width=250&userId=&cache=v2&imgBuildSrc=requestProxiedImageUrl" />
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;1,300;1,400&family=Jost:wght@300;400&display=swap" rel="stylesheet" />
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --bg: #ffffff;
+    --card: #fff5f7;
+    --border: #feb9c5;
+    --rose: #feb9c5;
+    --ink: #feb9c5;
+    --dust: #feb9c5;
+  }
+
+  html, body {
+    min-height: 100%;
+    background: var(--bg);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: 'Jost', sans-serif;
+  }
+
+  .card {
+    width: 100%;
+    padding: 1.4rem 1.4rem 1.2rem;
+    background: transparent;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 1rem;
+  }
+
+  .label {
+    font-size: 0.65rem;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    color: var(--dust);
+    font-family: 'Jost', sans-serif;
+    font-weight: 400;
+  }
+
+  .affirmation-wrap {
+    min-height: 60px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 0 0.5rem;
+  }
+
+  .affirmation-text {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(1rem, 4vw, 1.15rem);
+    font-weight: 300;
+    font-style: italic;
+    color: var(--ink);
+    line-height: 1.55;
+    opacity: 0;
+    transform: translateY(8px);
+    transition: opacity 0.5s ease, transform 0.5s ease;
+  }
+
+  .affirmation-text.visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  .divider {
+    color: var(--rose);
+    font-size: 0.9rem;
+    line-height: 1;
+  }
+  .divider::after {
+    content: '♥';
+  }
+
+  button {
+    all: unset;
+    cursor: pointer;
+    padding: 0.5rem 1.4rem;
+    border: 1px solid var(--rose);
+    border-radius: 50px;
+    font-family: 'Jost', sans-serif;
+    font-size: 0.72rem;
+    font-weight: 400;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--rose);
+    transition: background 0.2s, color 0.2s;
+    position: relative;
+    overflow: hidden;
+  }
+
+  button:hover {
+    background: var(--rose);
+    color: #fff;
+  }
+
+  button:active { transform: scale(0.98); }
+
+  /* frame17-c */
+  .box17 {
+    margin: 0 auto;
+    width: min(400px, 96vw);
+  }
+  .u01 {
+    background: url(data:image/gif;base64,R0lGODlhYwBDALMAAP////Lu4f/W2v+5xf+ktP/////m6AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAACH5BAEAAAAALAAAAABjAEMAAAP/CLrcMDAOR6u9WMmYuxtFKBaTZ54NOIYl+kmFIM8CKbk4s8W0bHMoyEq28Y0guaBKRJQYRUiPqicziAzUGikpDWWtISyV1QHNIsTVoLn2tbgVMzt9nLstER4ELORp+wYQblFxG28vcnssU0aAgjVAC0szK0w0lV5Ph5KYmxqWWpU9mH5QnFRgAmAkZ1daYpclO1k/UXI0qattAktYYWMTiTClUH2Zf06QS5lFoYt6w5TFy9LNJHpXliCr3KyhukZfrmPYYdoF3eZt2Sw+dKLLrPFrpLu8j/N270P5+fWXxKxsy1aj20BiTfgwQhbm0TF16AhGhJgqnLRWpFhkbGeR/9QoTBZ5bby2cdexgmsGdKvCDp0PbimtsIwB7p0vlyh5rVTVUsxEdDGhQQH5ZIQ0NcUeTjPaaEk8pUOKDn2W7ieucU+qrkqj1VvPlld/He06kuMTGk8ziqzjr6zZUGjdMjNH95JMaenWRTwYsWC2g3TS2fXzip1eeSWPYvyX9sjIlInP7qsEGai5mXsl8/XJZ6fWl1dU3DWo+SdnFqvqAGzHhFpctVKhdvrI2ovrxZVq4r0mcGKPXmBncFtd1V7hgYBf/6xnbyTaxqolT+7UfONzj99CD8sroaqRiqABVuy5w/SiCN4vOZPrnHB0ULdrrGevlnCVe6npa1dF3Ovcrf/C4adfboLAkgd0A2o0TB2tUXZggiX9AKF+gBy3l28KTajhhl4QUAAB6x2F3XwclqifAASkKEAA0wBiWHcmxjggiiuySJ9I9MhoGys6ehSAjTei0WMMQroVG31AnrhGkjLysqKRggwZ1RA/ShlDlc4NQECUZck3I5ciMMnekZWIyUQMRIKwpJdonlkAiwGwmeWWOWp4D4ntaQFnmjW++eaKbDIJJ4le3sNKnG2iiSc/WtZpXZs1iCkDlmH2aeYILLoTwp53Vjnopn8a5YWiaq4Jqah+7kkKpZjeOKqkfY6EKKCgZiqIp3/OCmpGCMLDI0iVrnopJpmymomxceI6kod9Y6Jhpp7JxnipsbuWlSIJzEIZqyg/bhvkr3L1yquWw4JELVPnQnkre9nqR0AA7cpV7qbzZultRtdqOaCqVk54b0nk9itwRvWO8G68Aye8r58KN+zwwxBHLPHEFFds8cUYZ6zxxhx37PHHIIcs8sgkl2zyySinrPLKLLf8cAIAOw==) repeat-x;
+    height: 67px;
+    margin: 0 67px;
+  }
+  .s01 {
+    background: url(data:image/gif;base64,R0lGODlhYwBDALMAAP////Lu4f/W2v+5xf+ktP/////m6AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAACH5BAEAAAAALAAAAABjAEMAAAP/WLrc/jDKSau9OOvNu/9gKI5kaZ5oqq5s675wLM90bd94ru987//AoHBILHYEhAJBYEQhCctA84QUBKQYwaAwYJq0XO/Kis0OzmKSFm0RpDXljNbq7MYj6zf1TU71J1oEbBRMeoSDC3cXbhWKC4UFa2EBkJEMXlKUloeCXSB5GpWZkWhXBZlWog2oD5CSdpWWhg5rgrMNlUyKbqYMlKaOvpGqUnnAp5jIlwquW6W5y6fSwaeO1K3M0rh/EpqpCqPGo7+qEVuLzrNimg+9jZHuj9zgfdcKSeil2NV0IsHxiSxA4YKvwhyAj67MQxcGwzkNZwjYw4Xw0sJ8di4UzCBx/6OFiRXRXXwwcIDHdxNpjIQQMSWMMzAVGFgwkwvMATUDagxwMoebW8wYfRil44xMLzO3JC1QU0BNoyxiPhThLGYDT8ymKrjJpUTVLm4MrMnJwQAasT9phhHjRqm8sGM/mO2C9mcsEYXSLgDLtq1FRkA35NXLlObNczmf3kwsT2ZQRjPtOh6mVubhyYVtwmQclCXfwHahSvj8FswENIQhhNbqIOdnpF2XNg1dOfOwsDQlY3ZtF7Zbt7f9YnbwmgFWUn+Fqxa6DWjxvWyn9mbNFPEwxmDlAWcKeStj3Lu7W3YMvnD2oNvRZsa51TRLwj+pQ5e/97T7B3zf0g/zUDhnyf+R6cXZebKpxQR2mflXGYDB7dZeYMbpFtx+uGjVhYUQQgdffBZwZptdiUnoYU5+jbhWbR6CmBthJopGXWpv4bfXOalZ9dhWD73I3F8y4gjZhd85haJ41WkRYFO8KSfWUQcCaaCQ4R1omJEN3kbhlXrtmJw6XnA4mn1C6SZgbAbaVuBt6LFn041rVnfemOlZguBsXXpJC4YYvhcfahiu8Zl89/F31SzZKamdmWqdZ9ubvUHJXaPo1VYiiidilt0WbXGF5ozSCXUYI6KlCZOWRmVqVY2h6vUpEwMAgGlvSGro3pKPStaqq1w1yupNALgaHHiO8vUQrXWldauvbNIiYXOGe/XqrLPUHfssspsqC2OMW00bU6aKsQnVXKCeMa22h0k77rZxtakqYqhpNi60VvI5qJ/Gvmvvvfe+Sm+gYI0KKr7w/lpesaoCbLDBNDYaIqRcHNxrqMOsepW5DlcMrVamtmscxQjnCulhFods72W6aiauyOfih/LKCKvMcr7lvizzyDFXnAAAOw==) repeat-x;
+    height: 67px;
+    margin: 0 67px;
+  }
+  .box-top {
+    background-image: url(data:image/gif;base64,R0lGODlhQwBDALMAAP////Lu4f/W2v+5xf+ktP/////m6AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAACH5BAEAAAAALAAAAABDAEMAAAP/CLrcriPK8aq92M5Yui8blY2kw32FoK4CCoplfA0du2622sFyv9C3iGpg8BgGQ6GO5ytxkp4TSqp8NZ01XaHY4a66xmwLNAvFgCyXWOuykR80F1OTEky8XNDNOD5KlhATdW4bFWhxH0MfEotsUUuIWThjUSZ1iHl2YJtbO5R5SGM5AnkGowUNh2opbY41qzZ/mo12SqkpiLOlYTS7m7OXRDtxXy9dEQyqnpFqzK25lChuaj+DvTu7dr5bmqVxRSp4j4pdfRCDwLDpHuSrxoOLUvCoAEDfYZym2nz7+WqK24qE6lDvkrtWwPYclMYMScMxBbtJ8metk0JfxQR2AtNi/1eviNCcSUu47tlCkR5AGrnXb2PCe+WusQoTDh+3jgSVIVyHiBkLlOxcifkQsWWpnxRd6rKZacXRYlt0qms3FeiUNGsi2fOCiR85jACZ4ksDLuMOXGJoWF3IVg5UhTXspdUnLGnAlRxJ8WIT9hjaimvb/qPqiZ2zJ3WBPf069sa2E6bAXJOpF4TBg0gxlxwcjXPOSwEz3wXBpe7GqIJOl75TFGXmKLBNCm6r0q9F01wN55M4+2Dty+7aEZ63EOoqlV6W/gprdGad4JQ6o2g9m6qzFoycJxoGxN055arxhif9agOrL9gFCQhwvOhwhuqIvcBhOEQK9tS+98WNK3Sv9P+yYGeNevihEEAywL23CCzzRUAAAbUg8aB56xnYwi0v2SUWKxsQkMKDEBZAAIXslUgJhptZVt18D56nQwsTPhFAC51Z0k4mMI33iogeftjdACHyWEOB09lY0nCuBTXifdhBGF0ARBIFBzr98KfgCjEy+cKDK0DpnSHoWKUghzKyB+B9URY5JW86HsEJOw3eVx4j0qmJYmBTtDEfmnDSmaaUNibWl2rrAAgEkYZq5wKYs8A1mE8dtLhelDD2WGF7gcZkEWN/8cNOmtFN+qWRIsWyoAszquAlQlD+mZKRink1qBqtulpAq2zBKuZrvfX6KoL9xFoOUnkcZCttGBKjCJ57bIniYZCCZWoNXaO1ZSaIlyILrLKaMFscOxCuqm01wXY17B7FroKouOPql+Ia73bgpXTH5oeisDehCx2uvtoJ7GamxpYIlKr26y+530h0UVzSyDtjve0inJZmkMJpMKDJJsfmUde9AnGua8bbzGCKGkzHxo3l6M7HByUAADs=), url(data:image/gif;base64,R0lGODlhQwBDALMAAP////Lu4f/W2v+5xf+ktP/////m6AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAACH5BAEAAAAALAAAAABDAEMAAAP/CLrc/hCMSUe8OOc6i/8FZ2lkuXRgIayskIajKUOD17LcvXrx7EuqFUVo+BgGwgkr9Jt1kh9USqp0TZyiSy3oKhQ936XXaNsxS9spjWt+3V7lZc/BYcsrilpyEv6GcEZdR0NWayB7VVN6AmkfQiAUkG1RO3MKdit+Bjpdj2COW5pkf6N/hQ17npSMVWJubpM2cKZnJwNfKGIog21In79jNaK/vjynC7NvcL2xL41wSGlIxwB9q4yBYDu4okjDXr6aoabHcZBSXDzPzs20s8Zyl0HCpUXTcN9HmUbT+aO+I2w8izaly7uCzNrNumfB3phPLro9FDNsWkRywHCZsVfo/+A6hAfdiVzIjAlEAfm2Hfrk7Z/BYuIuhvADEMChdq5I5gwRBaFChtUcsdDUop5LQUbJoawHVJKrFh+h7WQ3FeQ4NmOKPtzajeLRfcBgAjSIMU7UkGgXlgXY1eAjojJvJeXKNJNFYzDYgaJKNq3fGndJhUJKj54KXGlieiXW4ptYK+YOVqUa0mJfyrfq0IVBIV+oq5ste65k02/ae856Ov1J2nRIjhVfIgUTjgfNjpIVppiKeqRU2Sbfub0s1BHX2oFjE8a9jLOsV84vN+qNtmkyzk/SWamgIgC4jLbnajwjHPsQUCK6+6ZUuWjA6zkqcakjwHvLjLVps4x3ifh2Cv8EEMAKEgHS511qHiVUS2kB9PXfBASoEKCABRBg4GYYjofXHCA0qMKHAEbowhIuFPjEgafptGBpHRbgYYURSqhHCBTCaAOK/pASFmkNSCaUhd1ZIaBbAaComlOYPRASCyYGCUOALBRJmTi0vWGJPD5GUp93/3Vn5CoJ8qdklloe+OCHKXAjnmARLBmdlLKUOYVrtFzJYnPc1bdSngX5k1xNY15n45a72agemO8EBqgDSxIJXRBw4vXQXbBtCAFaDa4Q6U1bfjmdMlZdmlaRX3a4aZpKLbUjjz3S6eo1umFkyat0ctRYKY+teCdaAkRYI3GuAqYLNVim1SuUB5aKT11wKClK7K68CiglsHQKa8aiyNBJqAfKgmDrULgKgm2xphlJrU+x3jUrrS3q9i1YW6kbKLuQvgjJau0ANS+72/YFEzwX3TdutvSieSOSiQ6rK7n83mjkfXT9+SzDr4647ZF/sdpqwS66WKpGs0U8sQIJAAA7);
+    background-position: top left, top right;
+    background-repeat: no-repeat, no-repeat;
+    height: 67px;
+  }
+  .box-center {
+    background-image: url(data:image/gif;base64,R0lGODlhQwBjALMAAP////Lu4f/W2v+5xf+ktP/////m6AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAACH5BAEAAAAALAAAAABDAGMAAAP/WLrc/nANQeGkogzAe4/gk4XXWBiDgmLV5n1hvARkJdnMpb2cLJsgw0KoMRGLGZfHJ6OBdI2UAjrZvZgg4PM0HJamSR4W5CTlHNTWdSzyHXVHlOqrBIwFhAIBWJZ9IyVhPVh4BHs0WjErAnFdKkVWdneHTn0xf5dqkncBTok1No1/K1ZsCn2WoE8YYKWmC581j0gZQhNEVS6vChmxgDksnzq6uwUCnWy2wY1gasWnsClVoKyArFLFJgID3McQyizMkCe5z9C8E8iv0tXl5kDHqQ3ii4sj7uaoz+w2+ITwWMBhEDeNFDYmI/iwCeSLlgZOsHglo0WB4LVNPrzxqsTk/yDDB8MGEeoUryHIEbhYKUvp6k68cz6gWGgn6JU6k2iqidKZS2QxedZwqCK2S6iMeo64POrpk822aR2rzbzYlBC3cSHeVIgjxV4kjHcGEOhW5uAZCTnvaYLx6ulLBQTkpaD3h+mSbG/H6skDLBG2NF+rslEHlxvhWUqhahV0N1uDuHGjCJV5g3Hjnw1oWMIkh1ywwGyLxpQqmSoPsDaDNEO8E3RoxxbGhDxtbsZMeg49u0bdNuiqfpYvI2Rn++SsLytb1RGekVs6Y78qk668u206jhEEVkxKh3ZbZDgpNuy+JjVMB9oZcUdp93XvYvzUgq5dAGhSrhXrBuftcl/u9v+CWQUVeuJZNMd+2Vw14Eks/IZgUWKRlV2B663FXFjXgdTXdKst555Tb+V0nEpFsORhgGMcVpqDyp3GXxYOjKcea7kZ5OJCqdhnVib7oWjcVRHxSONSPfrI4GH2STeVheXFFMAAlvTiC2ddfXTiixFoFqNEDPaVlmv0aQTdA8woRp2HYZYhJnVRsAkglggZQ5KKUyhlp1eQoFkbIiG2idaKSARWmwl0VnhnlabBGWMeezCQZFoymjaJId6ExwBSQ3Jhl1OUnMejpbOZ8palSt5ZI1PmeapKUPIR9R4WBTVTS4ktKgojqXVKZ1SHRsbQpxsUItZdPtFgxequGz70jDbDzq15abB2FuTPLmpmuM5/SQzKwK8EsnYBntNS66h/+inbX5DAMmSgbjv6yqWqnyKrZLtZqPkuE+lZ5MxIsGDnx4bIhspJACXJhpKsms6IKojqPArokrXa5InBoXQxysLPOJysH5osi6tnM5pKZCQJLvipg4xBSJwi1HF1oIUQjvVcrmic5WWgy5UcYmQ100XTfHipo5chD/8ZaJ5iZNyHzCqWacSZScO2AGSbTbbrbE2KO27VOHRmD5Mf3jGavIHsBkACADs=), url(data:image/gif;base64,R0lGODlhQwBjALMAAP////Lu4f/W2v+5xf+ktP/////m6AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAACH5BAEAAAAALAAAAABDAGMAAAP/CLo7JVC4QuuD02oatv8WwzgRZlDDSUUZKICwJyqktGEWHhfdvs+1jOoxGQ5hL99PRJroCq2VbddTgoBEqcRYOUVdVhjz4pxaWt9PNbwZXbYo7vOIZH8ab7OHZe8JCAUESVZ4NlwURiZsSX8EgmtLQUp8bH6PkDE0RCp8h5RWgw8BmJkATVppFU9Wa6SlpwUGhm9FK6l1diGmZHslaIuiuRS7n4m+scKhuTV6N8cxNgPKrkpNnEJdJbMfEgPSfsJnWbRQ4bYCoxXU1eMssnCIXT7o4OYo7Ti3Ya325fBmxjqFCQVhGTkXz/qsWMiG2Jxsx+jMY8hDWSRezj6V2/dA/53FV+NkOThB6RowUQHQNSRWppmGVUr80FtpDRWyeAdBWUhHE+MOjTHtFRopD2csRQM/hikE9CXMn96UKnHjLo68h1ChSAs3RsfTXx5adCPwTRiWKVWNevkAKEdUnnbOlsnwBaYjKG2lwI3bFaCqWkbPDCAAaS/fvnX1PCWclyLXGQ7TplD1tAOmdT4ga0ro1CW3fppZ3hzNaYpEDZgzQ5YU5pbUlXJLbyPtWV2/ApphNc1Ru+Pt3CFnlbQFo0O011dW++St0bWtt4epYj0akco5w6ql986zXZUq7NmHmlSrjWhx27nk2tQ3EXTXlimQkvaReglV+BvDFRT6fjzt6v/cRMWfdvqUB40DAj7Wl1+IGHjaX4OVZZZyT3EH1h5v1XcHhUUIp4N/vYBHCIc2IcSeiCPGZtMhRxV4Q3TSsbfBiRrI2AZws3nSnWPejDMVjrvlFMMaGGg4DIW+qDBZib34dkYANuqCmDNi1cYID6hhudSURplW1IscIJfiUFLQReUeHhkpxnuosLgWN6OgI2Z4Ds01ozgIjaJmcpshtSQy06lh3G99VkjZjhtYEsicUp7iJkR/TrKCI49sydpPhp73wCWWbrJiUUGC8d2em+FnokLodWqah176qJM5faZhYAVReqeSWcxg0yCAdjAKQq5IcBYgFNOYU5OPAeHwIBHD0DkZjm752CPBTBzYA+0W8rGIBE++wnAtgrfxY62nyEIk0KtSGBSqhcLU0+0wwJLH66uDpNRThbPew1G975baIFHDudoePbeO+G2wtaIHAYobHnvuTeuiqc6euNU5SaYgUKwBmY/uGuk8794Y2XYR35DghIUu+SdJDB6oVcgVcPkVnndCSFbBsJFJy6OpNMYstTCK5lNiUdw1GG8MlxLjl62OJhhhqGkc81kurbJYAD7DvDGSkg3RlGWJDki1oSU7JkwCADs=);
+    background-position: top right, top left;
+    background-repeat: repeat-y, repeat-y;
+  }
+  .box-inner {
+    background: transparent;
+    margin: 0 67px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 1rem 0;
+  }
+  .box-bottom {
+    background-image: url(data:image/gif;base64,R0lGODlhQwBDAKIAAP////Lu4f/W2v+5xf+ktP///9ra2v/m6CH5BAEAAAAALAAAAABDAEMAAAP/CLo7Je6UKekU0M7NZ+hg2DGMgzmiiHbYk74g2TxDhWVVkR8ZexUfmFCmMKFuq9DJtxEIn0SAkYJ7LHWXpAsYEASfqaipx7qRC9pHoOsFv4hj8s5cFWHWX3eMFE9z6H4ca1t6eyU0NitzZhFCQQIEBQRObjJTVhmBhZSQBJN5MJY0Fyc8EDsbOY4Xn6BvfKOYDpp6lBeDlbCnWampgFirG66huld2jCk3T8qvxXK+yKpNTbYgLT9hcFZ+vxtJTgPh2EzhJtmiPTyNSBpn4OXmyu/laiJisezJ7mjw4bYQ/UwMK3BvlyxgCNX94VdOWR949UIUPPPkG8NwngAO6NQv/6IhdI00JEShah7GB54mSerYRuJEY0oouijnyYU8SQTotfx4CFCFGr1gYquJ0twAlThv2UMnUygaO9RyqgE36R8unlK29eKVcOsfDJ7EeXmX8c5Agj1lTqCVjKGaD/Pe/qiGdgaZdF5RiZyp89FFQkCA2Eq7wmkHWnG9fEk8rEvdPsCAWjCYsIpJj3zFpghQBJPaP4GMUaqp2AfRnXsu6R0p8ueiJq7+lbY3hu3XJJrYzC6j+CzBKTbwtlsigTIqPJuvhrmk9YXoz4VCMT9AEtHWu9WphIweo/YxoSu4QeeetVReZF01SJY8EmL6ftSb6zN8e9m1+Wutx6qcTy+j1f/i6ECJBI2EJMBP+CxhG3f5cLBRE2mIdUQp5rWWV17VYYDKRrJtF18P7CzIXQgcyuaOEYmc1991xF04XAvFMYMgfdTQSMp4DppR4xnlGQfNFasFl116ni1y3wE9htZgfkzuyBYzvHFQniIZspciV3MYyEGMQcI4wZTUPHkXjjY+tdwoQlp4UIzCASPjU6g4saEOSbrR4JJCULSRFg+ipZqLAhpXIZH1BYnGNZ2hp494bAUIpVs1fploi2jEaaUvHmZ44AU5lKjIgIR5g6OYhdG1o6mS2lXYkHMaut8J601ISYDUDVBMaNbcN01MSPijJ6wcMqUIhGpGZkun19Ch4Y91OmrjFEz0iGoqh/yU0Y+uaEwEjw3IGsMDBfC0YKsUEClr0rgvYXvqd+LeAwK6UcCCiZpvvrhWvOT2g68YtYXnR4D8iAvvvgTv+xCHViLsKzgFN9ywrIyEq+y9DldscBrmvjuwxRxb0pHG8HQsssMBbTwyvgkAADs=), url(data:image/gif;base64,R0lGODlhQwBDAKIAAP////Lu4f/W2v+5xf+ktP///9ra2v/m6CH5BAEAAAAALAAAAABDAEMAAAP/WLrc/nANIaKsA+i9rWcV9QxfM2EcV5ZV0TLTsciKfLbHVGSptnovl0kUuSl0vN7PUjEoBAEY7kip2AQ0ZM+3hBChUYm0Grygtt1IgBIIN65kWkFuTKrSjVe7SC4PRXZcKwIEBQRBbg9wVXJ0OFopS4QEh1F+eCRGO2d3P4RgCokRjTMnOVVUO0pdoEJ4JptEkJ1LiaIOixSkqXOzHUxEQMEON8PEqIEATAvGIC+XuVgzZpy0eTsDJK7X2CRB2lRkI4Bbyl7d2UKoGNnpUBc14VabWdXWIOjtz+38Lm4nFjT5uscsHzIXFPh5+yctXjxNp1ShOaeQkgB9lBT6E7ME/2AyQQ7YtSs06ZAhje8cDtg1Z9pAgk+6UVInokJGd6IA8kFWztyDFjNdEPC2w6ShQhvHtKyh7ZS4jz5/MiO0EMOhZ3tg/TlmD+RPCjf9sbPIJhHLetPCSbQWAl87f5a6we0CbmugggWihBG5MGa/IGfTLtWR6m6LWyLn+sVZxIPOWGvN3RLyNxFfIVfO6mjUNBanZUcVFwya8vEQx0+9hsQacuqBMDkcDg6s8syHNWW/gplc1zRqFCvaTA4VQPM8iGl1XlH1qmMw31zhZWj+hl7yF4Q5z9vhiDn1rcQ4UrsEOUOOfksH89PMVPauYsaBIyQ/lb7SgOLwY6gxhYSNpf8NpeNeMe7J01B62SFRFy8uLOjZdxBkgsom3LkUTELpHSBCFrRlKJhTTrWAxDcTzucghI0JtB+AqMiQX4eLFOjZgd31sqKB9V20giY7NWOXHHHMkJ+HtU0hI3wfehRVic7YN6NWO/zhY3nmuEijkNvF1FIM18GT4WZHdDddY/r9ZoaZhQHwHylZrvkEEe+1+CCRylE4po5SLEjYjiXy+IGSb/r3IWS4JKlLKYfKOJht88Eg4JsinngfeD2eQcOBN4CjIX/brWShcV8+xJNqkE753JTiRYgnlRtkk4U2Ewp43qmKunkkdvYklA2GY+gzJDdNtjaOPfMFyWkfgQqGJ214ezrS1YK6+mqCN6tO1dujhCoFFUp98MUDtes94eyqm/YiLVQ9nLhtseQhqxs5PaWrELoAwApnWhPuEmu8/PargTsXgYOtBAJ7RK+/CNdr4q4XaRdwHQlHHK+9fSjUrYgSZ1zOwOw2k43GIG8x7wgKhWwyv/Me3G8CADs=);
+    background-position: top left, top right;
+    background-repeat: no-repeat, no-repeat;
+    height: 67px;
+  }
+
+</style>
+</head>
+<body>
+
+<div class="box17">
+  <div class="box-top">
+    <div class="u01"></div>
+  </div>
+  <div class="box-center">
+    <div class="box-inner">
+
+<div class="card">
+  <span class="label">Today's affirmation</span>
+
+  <div class="affirmation-wrap">
+    <p class="affirmation-text" id="text">Press the button to receive your affirmation.</p>
+  </div>
+
+  <div class="divider"></div>
+
+  <button id="btn" onclick="pick()">Reveal</button>
+
+
+</div>
+
+    </div><!-- .box-inner -->
+  </div><!-- .box-center -->
+  <div class="box-bottom">
+    <div class="s01"></div>
+  </div>
+</div><!-- .box17 -->
+
+<script>
+  // ✏️ EDIT YOUR AFFIRMATIONS HERE
+  const affirmations = [
+    "a life without financial stress was made for me.",
+    "all of my ideal events take place with ease.",
+    "any and all makeup products work well on my skin",
+    "any and all makeup styles look gorgeous on me",
+    "any color of makeup looks good on me",
+    "challenges, obstacles, and failures only strengthen my willpower and give me more motivation to work harder towards my goals",
+    "creative block is nonexistent for me",
+    "doing makeup is so easy and fast to me",
+    "every doubt or skepticism I have about manifesting is immediately erased with undeniable results.",
+    "every food tastes good to me and I am never picky",
+    "every impression i make is perfectly aligned with my desired self-image so there is no room for misinterpretation, misjudgment, or baseless, ignorant assumptions",
+    "every person i interact with is filled with positivity and understanding",
+    "every piece of fashion inspiration is accessible to me; no matter how rare or seemingly unattainable it may have been",
+    "every second of my life is like a disney film",
+    "everyone always loves my designs, so much so that it's usually perfect on the first draft",
+    "everything about my friend group is perfectly suited to me and my desires.",
+    "everything always works out in my favor",
+    "everything in my life goes well",
+    "everything in my life unfolds perfectly and ideally for me.",
+    "everything miraculously falls into place for me",
+    "everytime i do something productive i manifest something positive",
+    "foundation and concealer are flawless on my skin and never make me look patchy or washed out",
+    "how am i so amazing at design?",
+    "i acknowledge and appreciate every wonderful person, thing, and event in my life",
+    "i acknowledge my emotions without judgment.",
+    "i act, speak, and exist as if my results are already a part of my reality.",
+    "i act, think, and feel as the version of me who already has what I want.",
+    "i allow the universe to eternally provide for all my needs",
+    "i always create accessible typography (wcag guidelines, contrast, readability).",
+    "i always do my makeup on time and always have time to do my makeup",
+    "i always have healthy and yummy food to eat",
+    "i always have something to look forward to in the future",
+    "i always manifest healthy delicious food",
+    "i always pitch ideas and defend design choices with confidence.",
+    "i always wake up feeling energized and motivated",
+    "i am a master at using the adobe creative suite, including: photoshop, illustrator, indesign, after effects, premiere pro, and xd.",
+    "i am a master of creativity, and my designs are visually stunning.",
+    "i am a natural at 3d design & rendering and using blender",
+    "i am a natural prodigy at doing makeup",
+    "i am a problem-solver, and i thrive in fast-paced creative environments.",
+    "i am able to create the outfits of my dreams with ease and without limitation",
+    "i am able to find beauty in the ordinary, complexity in the simple and poetry in the mundane",
+    "i am able to handle criticism well and don't take it personally",
+    "i am able to overcome any and every obstacle and learn from it",
+    "i am adept at creating professional kinetic typography, ui animations, and animated branding.",
+    "i am adept at using vector tools to refine and adjust letterforms.",
+    "i am always able to make every situation, conversation, and hardship something that is fun and interesting",
+    "i am always motivated to design",
+    "i am an expert in my craft of design, and my skills are constantly evolving.",
+    "i am completely removed of / protected from: envy, jealousy, projections from others",
+    "i am constantly shown proof of my manifesting power.",
+    "i am creating a living environment with my desired aesthetic",
+    "i am creating an environment that fulfills and motivates me",
+    "i am creating my desired home with my desired look and feel",
+    "i am curious about the world and the people in it, and love to learn new things",
+    "i am designing and decoring the home of my dreams",
+    "i am desired and motivated to take care of myself, to be healthy, and to live my life with joy",
+    "i am easily able to see the light and positive aspects of situations",
+    "i am easily able to understand and use advanced layout & composition such as using grids, asymmetry, and white space effectively.",
+    "i am endowed with emotional depth, vivid imagination, appreciation for beauty and subtlety",
+    "i am exceptional at choosing complementary fonts for branding, ui, and print.",
+    "i am exceptional at ux research and designing experiences based on user behavior.",
+    "i am filled with boundless energy to prioritize my well-being.",
+    "i am focused on my dreams and passions",
+    "i am free from self-sabotage and self-hatred.",
+    "i am fully immune to people making false assumptions that don't align with who i am or want to be at all",
+    "i am gifted with the ability to forgive and let go",
+    "i am immune to burnout and never feel disillusioned by my own life.",
+    "i am immune to crashouts and burnouts",
+    "i am immune to meeting undesired people or manifesting undesired things.",
+    "i am immune to people thinking negatively about me in anyway",
+    "i am known for my cutesy feminine style of design and attract clients that love my style",
+    "i am liberated from all negativity that once clouded my perspective.",
+    "i am liked by my boss and they are very generous, understanding, and kind",
+    "i am mentally, emotionally, and spiritually balanced.",
+    "i am naturally soft-spoken and gentle with my words",
+    "i am not delusional, all of my desires are achievable",
+    "i am obsessed with my desire in the most natural and empowering way.",
+    "i am offered countless jobs as a designer for disney/disney parks",
+    "i am offered countless jobs as a designer for sanrio",
+    "i am outrageously passionate about all my hobbies and everything i do",
+    "i am passionate about learning/studying and working",
+    "i am passionate about my hobbies and am constantly practicing and improving my skills",
+    "i am passionate about the current path im taking",
+    "i am skilled at designing infographics and data visualization",
+    "i am so happy with my results.",
+    "i am strongly able to manage my feelings without acting on those negative emotions",
+    "i am surrounded by people who actually listen to me, truly hear my words, and accept me for who i am",
+    "i am the best version of me that's possible. and it's only the beginning.",
+    "i am the embodiment of all my aspirations",
+    "i am the embodiment of my desired self",
+    "i am the epitome of my desired vibe",
+    "i am the kind of person that's adored by all and i'm showered in gifts, money, and whatever i want",
+    "i am unafraid of rejection and criticism",
+    "i am unapologetic in the pursuit of my life i envision for myself",
+    "i am unapologetically myself and stand unwaveringly strong in my identity & beliefs.",
+    "i am underworked and overpaid.",
+    "i am unwilling to live a life where I neglect myself.",
+    "i am worthy of my desires",
+    "i appreciate the small details, fleeting moments, and emotional nuances in a profound & poetic way",
+    "i have twinkly, fluttery, doe eyes",
+    "i hold a deep appreciation for life's small moments of joy",
+    "i honor both my needs and the needs of others equally, with balance and respect.",
+    "i live a life of unimagined success and boundless abundance.",
+    "i look flawlessly cute in every fit i put together",
+    "i look for truth in myself and my unstoppable drive to change reality",
+    "i manifest all of my desired home decor",
+    "i manifest and obtain clothes that include ruffles, lace, layers upon layers, bows and pastel colors that will always fit perfectly as if they were tailored just for me",
+    "i manifest clothes from brands like baroque, funny fair, lolitain, baby, the star shines bright, liz lisa, gelato pique, ank rouge, for cheap affordable prices in the best condition.",
+    "i manifest jfashion naturally, finding liz lisa and all my ideal brands with ease.",
+    "i manifest my desired merch, related items, and cosplay of my kins and constantly receive gifts",
+    "i manifest/attract people that kin my desired characters",
+    "i naturally accept and love myself fully.",
+    "i naturally attract friends whose personalities, looks, and energy align with my vision.",
+    "i naturally attract nostalgic items from my childhood, whether original or new.",
+    "i naturally find beauty and appreciation in the little things",
+    "i naturally find meaning and inspiration in the smallest moments and seemingly ordinary experiences",
+    "i naturally form new patterns, emotional memories, and responses of the me who already has my desires.",
+    "i naturally gravitate towards healthy habits",
+    "i naturally have started going out more and enjoying nature",
+    "i naturally know the in's and out's of the gestalt principles and psychology of design and it's very intriguing to me.",
+    "i naturally repel bugs, creating an invisible shield that keeps them at bay",
+    "i naturally smell like a strawberry-filled pastry",
+    "i navigate connections with empathy, care, and strong boundaries.",
+    "i never feel uncomfortable, itchy, or sweaty in my clothes and i never get overstimulated",
+    "i never panic about deadlines and i'm always productive",
+    "i never see/interact with doubles of any of my kins",
+    "i no longer need to strive or struggle to become the person i want to be as i'm already that person",
+    "i no longer overanalyze or pick apart every detail of myself to the point of destain",
+    "i no longer try to convince myself- already live this reality.",
+    "i often encounter scents that remind me of the happiest moments in my life.",
+    "i perfectly and effortlessly exude the aura and energy of every character on my kinlist + any character i desire",
+    "i possess a constant thirst for new ways to express my creativity",
+    "i possess all the qualities and traits that i desire",
+    "i possess an infinite flow of creativity and inspiration",
+    "i process and navigate my emotions with ease and clarity.",
+    "i quickly grasp concepts and ideas and have the ability to articulate myself flawlessly",
+    "i radiate appreciation, gratitude, love, warmth, inspiration, determination, and ambition.",
+    "i recognize that being a human is a complicated and beautiful experience, and i chose to live my life loving myself",
+    "i refuse to let opinions of others dictate my feelings, choices, or goals",
+    "i regularly find new and innovative ways to create art",
+    "i release people-pleasing and selfishness, choosing harmony instead.",
+    "i romanticize the everyday in life",
+    "i see beauty and inspiration everywhere, and i bring it into my designs.",
+    "i see myself as whole, worthy, and beautiful in every way.",
+    "i treat myself gently, as if i'm handling something sacred because i am.",
+    "i trust my instincts and design with confidence and authority.",
+    "i turn complex ideas into powerful, eye-catching visuals effortlessly.",
+    "i use criticism to improve myself instead of taking it personally",
+    "i view life through the eyes of a poet allowing me to see the intricate beauty and depth that is present in every moment",
+    "i wear size xs",
+    "i will get a pet that comforts me when i have anxiety",
+    "i will get a pet that is perfect for me, who is quiet and loves to cuddle",
+    "i will get a pet who's extremely well behaved and never has accidents.",
+    "i'm immune to ever being desperate for results because i manifest so easily",
+    "im able to comprehend and apply concepts and techniques with ease",
+    "im able to live a life of luxury with all the money that I have.",
+    "im constantly presented with so many high paying job opportunities.",
+    "im payed handsomely for doing the bare minimum.",
+    "im the living, breathing embodiment of my desired song and characters from media, in the most ideal and flawless way possible.",
+    "immune to feeling self-conscious & insecure about what i'm wearing",
+    "impulsive, intrusive and irrational thoughts are just background noise to me, they have no control over my reality",
+    "innovation flows through me, and i always push the boundaries of design.",
+    "it is a fact that i'm walking this earth as the ultimate ideal version of myself",
+    "it is an indisputable, unquestionable, absolute fact that i wholeheartedly appreciate everything i possess",
+    "it seems like all the money I spend just comes right back to me doubled.",
+    "ive got a mind that can solve any problem",
+    "ive got a soul thats brimming with endless potential",
+    "ive healed in every sense of the word and in every aspect.",
+    "i'm able to make sooo much money while doing something I enjoy.",
+    "i'm able to see beauty in everyday experiences and draw inspiration from the world around me",
+    "i'm always occupied with my desired hobbies and never get bored",
+    "i'm incapable of annoying my girlfriend",
+    "i'm so happy with my high paying job.",
+    "logic doesn't apply to my manifesting abilities",
+    "makeup looks flawless on me and sits on my face perfectly",
+    "manifesting is as natural to me as breathing.",
+    "me and my girlfriend always have time for each other even during an extremely busy week we are both constantly hanging out, playing games or just talking regularly",
+    "me and my girlfriend can talk about any conversation topic we want and it will never be awkward, we never run out of things to talk about and it never gets boring or dry",
+    "me and my girlfriend have such a strong bond that nothing can break it because we communicate our feelings in a healthy way and my girlfriend appreciates our relationship so much",
+    "miracles and blessings arrive to me in overwhelming and joyful abundance.",
+    "money is irrelevant as the power of manifestation is at my fingertips",
+    "my aphantasia is permanently cured",
+    "my appearance, demeanor, vibes, and aura all radiate the energy and essence of my inspiration.",
+    "my art has a voice of its own, and each creation reflects my personal essence and originality.",
+    "my body and face are always accommodating my desires",
+    "my body is sacred and i treat it as such",
+    "my creative mind sees endless possibilities",
+    "my daily habits and routines are perfectly aligned with my goals and aspirations",
+    "my desires and reality live outside the constraints of logic",
+    "my emotional intelligence is profound. it's as if i was designed, crafted, and programmed to be the ideal human being.",
+    "my entire existence aligns with the blueprint of my desired self",
+    "my entire physical being has permanently, beautifully, immediately and strongly assumed my desired physical appearance from head to toe.",
+    "my environment is meticulously tailored to suit and support my needs",
+    "my environment perfectly aligns with my vision of happiness and comfort",
+    "my every move is in alignment with my higher self",
+    "my eyes are so big and innocent looking",
+    "my eyes perfectly resemble a deer in headlights",
+    "my eyes resemble sullyoon's",
+    "my face is harmonious and symmetrical from every angle",
+  ];
+
+  let last = -1;
+  let count = 0;
+
+  function pick() {
+    let idx;
+    do { idx = Math.floor(Math.random() * affirmations.length); }
+    while (idx === last && affirmations.length > 1);
+    last = idx;
+    count++;
+
+    const el = document.getElementById('text');
+    el.classList.remove('visible');
+
+    setTimeout(() => {
+      el.textContent = affirmations[idx];
+      el.classList.add('visible');
+    }, 200);
+
+    document.getElementById('btn').textContent = 'Another';
+
+  }
+</script>
+</body>
+</html>
